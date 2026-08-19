@@ -1,903 +1,257 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
- 
 
 class Feedpage extends StatefulWidget {
+  const Feedpage({super.key});
+
   @override
-  _FeedpageState createState() => _FeedpageState();
+  State<Feedpage> createState() => _FeedpageState();
+}
+
+class _DonationRequest {
+  final String name;
+  final String bloodGroup;
+  final String district;
+  final String date;
+  final String amount;
+  final String phone;
+  final String statusTime;
+  final String hospital;
+  final String reason;
+
+  const _DonationRequest({
+    required this.name,
+    required this.bloodGroup,
+    required this.district,
+    required this.date,
+    required this.amount,
+    required this.phone,
+    required this.statusTime,
+    required this.hospital,
+    required this.reason,
+  });
 }
 
 class _FeedpageState extends State<Feedpage> {
-  void customLaunch(command)async{
-    if(await canLaunch(command)){
-      await launch(command);
+  final List<_DonationRequest> _requests = const [
+    _DonationRequest(
+      name: 'Shushmita Sen',
+      bloodGroup: 'A+',
+      district: 'Sylhet',
+      date: '5/04/21',
+      amount: '2 bag',
+      phone: '01727567787',
+      statusTime: '7.56PM',
+      hospital: 'Ragib Rabeya Medical college, Sylhet',
+      reason: 'Baby Delivery',
+    ),
+    _DonationRequest(
+      name: 'Mokbul Khan',
+      bloodGroup: 'B+',
+      district: 'Sylhet',
+      date: '06/05/21',
+      amount: '5 bag',
+      phone: '01727567787',
+      statusTime: '10.00PM',
+      hospital: 'Osmani Medical college, Sylhet',
+      reason: 'Tumour operation',
+    ),
+    _DonationRequest(
+      name: 'Shimul Khan',
+      bloodGroup: 'A-',
+      district: 'Barisal',
+      date: '5/05/21',
+      amount: '1 bag',
+      phone: '01727567787',
+      statusTime: '8.00PM',
+      hospital: 'Sher-e-Bangla Medical College',
+      reason: 'Appendix operation',
+    ),
+  ];
 
-    }else{
-      print('Could not launch $command');
+  Future<void> _launchPhone(String phoneNumber) async {
+    final Uri url = Uri(scheme: 'tel', path: phoneNumber);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      debugPrint('Could not launch $phoneNumber');
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-    
       appBar: AppBar(
-       
-         backgroundColor: Colors.redAccent,
-         title:
-          Container(
-            margin: EdgeInsets.only(bottom: 15,right: 10),
-            child: TextField(
-        
-         decoration: InputDecoration(
-           contentPadding: EdgeInsets.only(top: 10),
-         hintText: "Select District",
-
-         hintStyle: TextStyle(color: Colors.white70,fontSize: 22,fontWeight: FontWeight.w300),
-    
-        ),
-     
-     ),
-     
+        backgroundColor: Colors.redAccent,
+        title: const Text(
+          'Blood Requests',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w300,
+            fontSize: 22,
           ),
-          
-          actions: [
-            
-            Container(
-              margin: EdgeInsets.only(right: 20),
-              child: Icon(Icons.search,color: Colors.white,))
-          ],
-      ),
-      body: SafeArea(child: 
-      SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        child: Column(
-          children: [
-            Container(
-              margin: EdgeInsets.only(
-                left: 5,right: 5,top: 5
-              ),
-              child: Card(
-                
-                child: 
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 300,
-                  child: Column(
-            
-                    children: [
-                      
-                      Padding(padding: EdgeInsets.only(top: 5,left: 50)),
-                        Text("Shushmita Sen",style: TextStyle(color: Colors.redAccent,fontSize: 17,fontWeight: FontWeight.bold),),
-                        SizedBox(height: 10,),
-                        Container(
-                          height: 40,
-                          width: MediaQuery.of(context).size.width,
-                         decoration: BoxDecoration(
-                           gradient: LinearGradient(
-                             colors: [Colors.redAccent,Colors.red[300]]
-                           )
-                         ),
-                         child: 
-                         Container(
-                           padding: EdgeInsets.only(top: 10),
-                           child: 
-                           Text(
-                            
-                             "Request For",style: TextStyle(
-                               color: Colors.white,fontWeight:FontWeight.w300,fontSize: 16
-                             ),
-                             textAlign: TextAlign.center,
-                             
-                           ),
-                         ),  ),
-                      Card(
-                        child: Container(
-                          height: 140,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.all(5),
-                           child: Row(
-                             children: [
-                               Card(
-                                // margin: EdgeInsets.all(5),
-                                 child: Container(
-                                   padding: EdgeInsets.only(top: 50),
-                                   height: 162,
-                                   width: 85,
-                                   child: Text("A+",style: TextStyle(color: Colors.redAccent,fontSize: 30,fontWeight: FontWeight.w500),
-                                  
-                                   textAlign: TextAlign.center,
-                                   ),
-                                 ),
-                                 
-                               ),
-                               Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   
-                                   Row(
-                                     children: [
-                                       Icon(Icons.location_on,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('Sylhet',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                     
-                                   ),
-                                   SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('5/04/21',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                    SizedBox(height: 15,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                     SizedBox(width: 5,),
-                                       Text('2 bag',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                   // SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.local_phone_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('01727567787',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),),
-                                   SizedBox(width: 10,),
-                                       RaisedButton(
-                                         elevation: 3,
-                                         color: Colors.white,
-                                           onPressed: () {
-                                             customLaunch('tel:01727567787');
-                                           },    
-              child: Icon(Icons.phone_forwarded,size: 30,color: Colors.redAccent,)
-              
-              ),
-                                        
-                                     ],
-                                   ),
-                                 ],
-                               )
-                             ],
-                           ),
-                        ),
-                      
-                      ),
-                      Container(
-                        child: Text(
-                          "Status Time : 7.56PM"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Ragib Rabeya Medical college,sylhet"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Baby Delivery"
-                        ),
-                      ),
-                      
-                         
-                    ],
-                  ),
-                  
-                ),
-                
-                
-              ),
-              
-            
-            ),
-            
-            Container(
-              margin: EdgeInsets.only(
-                left: 5,right: 5,top: 5
-              ),
-              child: Card(
-                
-                child: 
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 300,
-                  child: Column(
-            
-                    children: [
-                      
-                      Padding(padding: EdgeInsets.only(top: 5,left: 50)),
-                        Text("Mokbul Khan",style: TextStyle(color: Colors.redAccent,fontSize: 17,fontWeight: FontWeight.bold),),
-                        SizedBox(height: 10,),
-                        Container(
-                          height: 40,
-                          width: MediaQuery.of(context).size.width,
-                         decoration: BoxDecoration(
-                           gradient: LinearGradient(
-                             colors: [Colors.redAccent,Colors.red[300]]
-                           )
-                         ),
-                         child: 
-                         Container(
-                           padding: EdgeInsets.only(top: 10),
-                           child: 
-                           Text(
-                            
-                             "Request For",style: TextStyle(
-                               color: Colors.white,fontWeight:FontWeight.w300,fontSize: 16
-                             ),
-                             textAlign: TextAlign.center,
-                             
-                           ),
-                         ),  ),
-                      Card(
-                        child: Container(
-                          height: 140,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.all(5),
-                           child: Row(
-                             children: [
-                               Card(
-                                // margin: EdgeInsets.all(5),
-                                 child: Container(
-                                   padding: EdgeInsets.only(top: 50),
-                                   height: 162,
-                                   width: 85,
-                                   child: Text("B+",style: TextStyle(color: Colors.redAccent,fontSize: 30,fontWeight: FontWeight.w500),
-                                  
-                                   textAlign: TextAlign.center,
-                                   ),
-                                 ),
-                                 
-                               ),
-                               Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   
-                                   Row(
-                                     children: [
-                                       Icon(Icons.location_on,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('Sylhet',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                     
-                                   ),
-                                   SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('06/05/21',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                    SizedBox(height: 15,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                     SizedBox(width: 5,),
-                                       Text('5 bag',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                   // SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.local_phone_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('01727567787',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),),
-                                   SizedBox(width: 10,),
-                                       RaisedButton(
-                                         elevation: 3,
-                                         color: Colors.white,
-                                           onPressed: () {
-                                             customLaunch('tel:01727567787');
-                                           },    
-              child: Icon(Icons.phone_forwarded,size: 30,color: Colors.redAccent,)
-              
-              ),
-                                        
-                                     ],
-                                   ),
-                                 ],
-                               )
-                             ],
-                           ),
-                        ),
-                      
-                      ),
-                      Container(
-                        child: Text(
-                          "Status Time : 10.00PM"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Osmani Medical college,sylhet"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Tumour operation"
-                        ),
-                      ),
-                      
-                         
-                    ],
-                  ),
-                  
-                ),
-                
-                
-              ),
-              
-            
-            ),
-              Container(
-              margin: EdgeInsets.only(
-                left: 5,right: 5,top: 5
-              ),
-              child: Card(
-                
-                child: 
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 300,
-                  child: Column(
-            
-                    children: [
-                      
-                      Padding(padding: EdgeInsets.only(top: 5,left: 50)),
-                        Text("Shimul khan",style: TextStyle(color: Colors.redAccent,fontSize: 17,fontWeight: FontWeight.bold),),
-                        SizedBox(height: 10,),
-                        Container(
-                          height: 40,
-                          width: MediaQuery.of(context).size.width,
-                         decoration: BoxDecoration(
-                           gradient: LinearGradient(
-                             colors: [Colors.redAccent,Colors.red[300]]
-                           )
-                         ),
-                         child: 
-                         Container(
-                           padding: EdgeInsets.only(top: 10),
-                           child: 
-                           Text(
-                            
-                             "Request For",style: TextStyle(
-                               color: Colors.white,fontWeight:FontWeight.w300,fontSize: 16
-                             ),
-                             textAlign: TextAlign.center,
-                             
-                           ),
-                         ),  ),
-                      Card(
-                        child: Container(
-                          height: 140,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.all(5),
-                           child: Row(
-                             children: [
-                               Card(
-                                // margin: EdgeInsets.all(5),
-                                 child: Container(
-                                   padding: EdgeInsets.only(top: 50),
-                                   height: 162,
-                                   width: 85,
-                                   child: Text("A-",style: TextStyle(color: Colors.redAccent,fontSize: 30,fontWeight: FontWeight.w500),
-                                  
-                                   textAlign: TextAlign.center,
-                                   ),
-                                 ),
-                                 
-                               ),
-                               Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   
-                                   Row(
-                                     children: [
-                                       Icon(Icons.location_on,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('Barisal',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                     
-                                   ),
-                                   SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('5/05/21',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                    SizedBox(height: 15,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                     SizedBox(width: 5,),
-                                       Text('1 bag',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                   // SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.local_phone_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('01727567787',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),),
-                                   SizedBox(width: 10,),
-                                       RaisedButton(
-                                         elevation: 3,
-                                         color: Colors.white,
-                                           onPressed: () {
-                                             customLaunch('tel:01727567787');
-                                           },    
-              child: Icon(Icons.phone_forwarded,size: 30,color: Colors.redAccent,)
-              
-              ),
-                                        
-                                     ],
-                                   ),
-                                 ],
-                               )
-                             ],
-                           ),
-                        ),
-                      
-                      ),
-                      Container(
-                        child: Text(
-                          "Status Time : 8.00PM"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Sher-e-Bangla Medical College"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Apendix operation"
-                        ),
-                      ),
-                      
-                         
-                    ],
-                  ),
-                  
-                ),
-                
-                
-              ),
-              
-            
-            ),
-              Container(
-              margin: EdgeInsets.only(
-                left: 5,right: 5,top: 5
-              ),
-              child: Card(
-                
-                child: 
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 300,
-                  child: Column(
-            
-                    children: [
-                      
-                      Padding(padding: EdgeInsets.only(top: 5,left: 50)),
-                        Text("Tamjid",style: TextStyle(color: Colors.redAccent,fontSize: 17,fontWeight: FontWeight.bold),),
-                        SizedBox(height: 10,),
-                        Container(
-                          height: 40,
-                          width: MediaQuery.of(context).size.width,
-                         decoration: BoxDecoration(
-                           gradient: LinearGradient(
-                             colors: [Colors.redAccent,Colors.red[300]]
-                           )
-                         ),
-                         child: 
-                         Container(
-                           padding: EdgeInsets.only(top: 10),
-                           child: 
-                           Text(
-                            
-                             "Request For",style: TextStyle(
-                               color: Colors.white,fontWeight:FontWeight.w300,fontSize: 16
-                             ),
-                             textAlign: TextAlign.center,
-                             
-                           ),
-                         ),  ),
-                      Card(
-                        child: Container(
-                          height: 140,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.all(5),
-                           child: Row(
-                             children: [
-                               Card(
-                                // margin: EdgeInsets.all(5),
-                                 child: Container(
-                                   padding: EdgeInsets.only(top: 50),
-                                   height: 162,
-                                   width: 85,
-                                   child: Text("o+",style: TextStyle(color: Colors.redAccent,fontSize: 30,fontWeight: FontWeight.w500),
-                                  
-                                   textAlign: TextAlign.center,
-                                   ),
-                                 ),
-                                 
-                               ),
-                               Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   
-                                   Row(
-                                     children: [
-                                       Icon(Icons.location_on,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('Sylhet',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                     
-                                   ),
-                                   SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('5/04/21',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                    SizedBox(height: 15,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                     SizedBox(width: 5,),
-                                       Text('2 bag',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                   // SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.local_phone_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('01727567787',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),),
-                                   SizedBox(width: 10,),
-                                       RaisedButton(
-                                         elevation: 3,
-                                         color: Colors.white,
-                                           onPressed: () {
-                                             customLaunch('tel:01727567787');
-                                           },    
-              child: Icon(Icons.phone_forwarded,size: 30,color: Colors.redAccent,)
-              
-              ),
-                                        
-                                     ],
-                                   ),
-                                 ],
-                               )
-                             ],
-                           ),
-                        ),
-                      
-                      ),
-                      Container(
-                        child: Text(
-                          "Status Time : 7.56PM"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Ragib Rabeya Medical college,sylhet"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Diyalysis patiet(Very Serious)"
-                        ),
-                      ),
-                      
-                         
-                    ],
-                  ),
-                  
-                ),
-                
-                
-              ),
-              
-            
-            ),
-              Container(
-              margin: EdgeInsets.only(
-                left: 5,right: 5,top: 5
-              ),
-              child: Card(
-                
-                child: 
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 300,
-                  child: Column(
-            
-                    children: [
-                      
-                      Padding(padding: EdgeInsets.only(top: 5,left: 50)),
-                        Text("Dalower hussain",style: TextStyle(color: Colors.redAccent,fontSize: 17,fontWeight: FontWeight.bold),),
-                        SizedBox(height: 10,),
-                        Container(
-                          height: 40,
-                          width: MediaQuery.of(context).size.width,
-                         decoration: BoxDecoration(
-                           gradient: LinearGradient(
-                             colors: [Colors.redAccent,Colors.red[300]]
-                           )
-                         ),
-                         child: 
-                         Container(
-                           padding: EdgeInsets.only(top: 10),
-                           child: 
-                           Text(
-                            
-                             "Request For",style: TextStyle(
-                               color: Colors.white,fontWeight:FontWeight.w300,fontSize: 16
-                             ),
-                             textAlign: TextAlign.center,
-                             
-                           ),
-                         ),  ),
-                      Card(
-                        child: Container(
-                          height: 140,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.all(5),
-                           child: Row(
-                             children: [
-                               Card(
-                                // margin: EdgeInsets.all(5),
-                                 child: Container(
-                                   padding: EdgeInsets.only(top: 50),
-                                   height: 162,
-                                   width: 85,
-                                   child: Text("AB+",style: TextStyle(color: Colors.redAccent,fontSize: 30,fontWeight: FontWeight.w500),
-                                  
-                                   textAlign: TextAlign.center,
-                                   ),
-                                 ),
-                                 
-                               ),
-                               Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   
-                                   Row(
-                                     children: [
-                                       Icon(Icons.location_on,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('Sylhet',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                     
-                                   ),
-                                   SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('5/04/21',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                    SizedBox(height: 15,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                     SizedBox(width: 5,),
-                                       Text('2 bag',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                   // SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.local_phone_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('01727567787',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),),
-                                   SizedBox(width: 10,),
-                                       RaisedButton(
-                                         elevation: 3,
-                                         color: Colors.white,
-                                           onPressed: () {
-                                             customLaunch('tel:01727567787');
-                                           },    
-              child: Icon(Icons.phone_forwarded,size: 30,color: Colors.redAccent,)
-              
-              ),
-                                        
-                                     ],
-                                   ),
-                                 ],
-                               )
-                             ],
-                           ),
-                        ),
-                      
-                      ),
-                      Container(
-                        child: Text(
-                          "Status Time : 7.56PM"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Ragib Rabeya Medical college,sylhet"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Baby Delivery"
-                        ),
-                      ),
-                      
-                         
-                    ],
-                  ),
-                  
-                ),
-                
-                
-              ),
-              
-            
-            ),
-              Container(
-              margin: EdgeInsets.only(
-                left: 5,right: 5,top: 5
-              ),
-              child: Card(
-                
-                child: 
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 300,
-                  child: Column(
-            
-                    children: [
-                      
-                      Padding(padding: EdgeInsets.only(top: 5,left: 50)),
-                        Text("Shushmita Sen",style: TextStyle(color: Colors.redAccent,fontSize: 17,fontWeight: FontWeight.bold),),
-                        SizedBox(height: 10,),
-                        Container(
-                          height: 40,
-                          width: MediaQuery.of(context).size.width,
-                         decoration: BoxDecoration(
-                           gradient: LinearGradient(
-                             colors: [Colors.redAccent,Colors.red[300]]
-                           )
-                         ),
-                         child: 
-                         Container(
-                           padding: EdgeInsets.only(top: 10),
-                           child: 
-                           Text(
-                            
-                             "Request For",style: TextStyle(
-                               color: Colors.white,fontWeight:FontWeight.w300,fontSize: 16
-                             ),
-                             textAlign: TextAlign.center,
-                             
-                           ),
-                         ),  ),
-                      Card(
-                        child: Container(
-                          height: 140,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.all(5),
-                           child: Row(
-                             children: [
-                               Card(
-                                // margin: EdgeInsets.all(5),
-                                 child: Container(
-                                   padding: EdgeInsets.only(top: 50),
-                                   height: 162,
-                                   width: 85,
-                                   child: Text("A+",style: TextStyle(color: Colors.redAccent,fontSize: 30,fontWeight: FontWeight.w500),
-                                  
-                                   textAlign: TextAlign.center,
-                                   ),
-                                 ),
-                                 
-                               ),
-                               Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                                 children: [
-                                   
-                                   Row(
-                                     children: [
-                                       Icon(Icons.location_on,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('Sylhet',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                     
-                                   ),
-                                   SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('5/04/21',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                    SizedBox(height: 15,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                     children: [
-                                       Icon(Icons.send_outlined,color: Colors.black54,size: 17,),
-                                     SizedBox(width: 5,),
-                                       Text('2 bag',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),)
-                                     ],
-                                   ),
-                                   // SizedBox(height: 15,),
-                                    Row(
-                                     children: [
-                                       Icon(Icons.local_phone_outlined,color: Colors.black54,size: 17,),
-                                       SizedBox(width: 5,),
-                                       Text('01727567787',style: TextStyle(fontSize: 16,color: Colors.black54,fontWeight: FontWeight.w300),),
-                                   SizedBox(width: 10,),
-                                       RaisedButton(
-                                         elevation: 3,
-                                         color: Colors.white,
-                                           onPressed: () {
-                                             customLaunch('tel:01727567787');
-                                           },    
-              child: Icon(Icons.phone_forwarded,size: 30,color: Colors.redAccent,)
-              
-              ),
-                                        
-                                     ],
-                                   ),
-                                 ],
-                               )
-                             ],
-                           ),
-                        ),
-                      
-                      ),
-                      Container(
-                        child: Text(
-                          "Status Time : 7.56PM"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Ragib Rabeya Medical college,sylhet"
-                        ),
-                      ),
-                       Container(
-                        child: Text(
-                          "Kidney operation"
-                        ),
-                      ),
-                      
-                         
-                    ],
-                  ),
-                  
-                ),
-                
-                
-              ),
-              
-            
-            ),
-          ],
         ),
-        
-        
-        )),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.search, color: Colors.white),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: const EdgeInsets.all(12),
+          itemCount: _requests.length,
+          itemBuilder: (context, index) {
+            final request = _requests[index];
+            return Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      request.name,
+                      style: const TextStyle(
+                        color: Colors.redAccent,
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Colors.redAccent, Colors.red.shade300],
+                        ),
+                      ),
+                      child: const Text(
+                        'Request For',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w300,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Card(
+                          child: SizedBox(
+                            width: 85,
+                            height: 90,
+                            child: Center(
+                              child: Text(
+                                request.bloodGroup,
+                                style: const TextStyle(
+                                  color: Colors.redAccent,
+                                  fontSize: 30,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(Icons.location_on,
+                                      color: Colors.black54, size: 17),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    request.district,
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.black54,
+                                      fontWeight: FontWeight.w300,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  const Icon(Icons.calendar_today,
+                                      color: Colors.black54, size: 17),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    request.date,
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.black54,
+                                      fontWeight: FontWeight.w300,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  const Icon(Icons.bloodtype,
+                                      color: Colors.black54, size: 17),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    request.amount,
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.black54,
+                                      fontWeight: FontWeight.w300,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  const Icon(Icons.phone,
+                                      color: Colors.black54, size: 17),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    request.phone,
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.black54,
+                                      fontWeight: FontWeight.w300,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      elevation: 3,
+                                      backgroundColor: Colors.white,
+                                    ),
+                                    onPressed: () =>
+                                        _launchPhone(request.phone),
+                                    child: const Icon(Icons.phone_forwarded,
+                                        size: 30, color: Colors.redAccent),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text('Status Time : ${request.statusTime}'),
+                    const SizedBox(height: 4),
+                    Text(request.hospital),
+                    const SizedBox(height: 4),
+                    Text(request.reason),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

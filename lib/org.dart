@@ -1,418 +1,152 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 class Orgpage extends StatefulWidget {
+  const Orgpage({super.key});
+
   @override
-  _OrgpageState createState() => _OrgpageState();
+  State<Orgpage> createState() => _OrgpageState();
+}
+
+class _BloodBank {
+  final String name;
+  final String district;
+  final String phone;
+
+  const _BloodBank({
+    required this.name,
+    required this.district,
+    required this.phone,
+  });
 }
 
 class _OrgpageState extends State<Orgpage> {
-  void customLaunch(command)async{
-    if(await canLaunch(command)){
-      await launch(command);
+  final List<_BloodBank> _banks = const [
+    _BloodBank(
+        name: 'Blood Bank of Nakla',
+        district: 'Sherpur',
+        phone: '017884532189'),
+    _BloodBank(
+        name: 'Freedom Blood Bank',
+        district: 'Chitagong',
+        phone: '017884532189'),
+    _BloodBank(
+        name: 'Barisal Blood Donor Club',
+        district: 'Barisal',
+        phone: '017884532189'),
+    _BloodBank(
+        name: 'Blood Donate Army Kushtia',
+        district: 'Kushtia',
+        phone: '017884532189'),
+  ];
 
-    }else{
-      print('Could not launch $command');
+  Future<void> _launchPhone(String phoneNumber) async {
+    final Uri url = Uri(scheme: 'tel', path: phoneNumber);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      debugPrint('Could not launch $phoneNumber');
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-          appBar: AppBar(
-       
-         backgroundColor: Colors.redAccent,
-         title:
-          Container(
-            margin: EdgeInsets.only(bottom: 15,right: 10),
-            child: TextField(
-        
-         decoration: InputDecoration(
-           contentPadding: EdgeInsets.only(top: 10),
-         hintText: "Select District",
-
-         hintStyle: TextStyle(color: Colors.white70,fontSize: 22,fontWeight: FontWeight.w300),
-    
-        ),
-     
-     ),
-     
+      appBar: AppBar(
+        backgroundColor: Colors.redAccent,
+        title: const Text(
+          'Blood Banks',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 22,
+            fontWeight: FontWeight.w300,
           ),
-          
-          actions: [
-            
-            Container(
-              margin: EdgeInsets.only(right: 20),
-              child: Icon(Icons.search,color: Colors.white,))
-          ],
-      ),
-      body: SafeArea(child: 
-      SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        child: Column(
-          children: [
-            Card(
-            child: Container(
-              height: 140,
-              width: MediaQuery.of(context).size.width,
-              margin: EdgeInsets.all(20),
-            child: 
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.account_circle,color: Colors.redAccent,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Blood Bank of Nakla",style: TextStyle(color: Colors.redAccent,fontSize: 20,fontWeight: FontWeight.w400),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.location_on,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Sherpur",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.phone,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("017884532189",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10,),
-                     Container(
-                       margin: EdgeInsets.only(left: 0),
-                       child: RaisedButton(
-                                           elevation: 5,
-                                           color: Colors.white,
-                                             onPressed: () {
-                                               customLaunch('tel:01727567787');
-                                             },    
-              child: Icon(Icons.phone_forwarded,size: 22,color: Colors.redAccent,)
-              
-              ),
-                     ),
-                  ],
-                ),
-             
-              ],
-            ),
-            ),
-            ),
-             Card(
-            child: Container(
-              height: 140,
-              width: MediaQuery.of(context).size.width,
-              margin: EdgeInsets.all(20),
-            child: 
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.account_circle,color: Colors.redAccent,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Freedom Blood Bank",style: TextStyle(color: Colors.redAccent,fontSize: 20,fontWeight: FontWeight.w400),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.location_on,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Chitagong",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.phone,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("017884532189",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10,),
-                     Container(
-                       margin: EdgeInsets.only(left: 0),
-                       child: RaisedButton(
-                                           elevation: 5,
-                                           color: Colors.white,
-                                             onPressed: () {
-                                               customLaunch('tel:01727567787');
-                                             },    
-              child: Icon(Icons.phone_forwarded,size: 22,color: Colors.redAccent,)
-              
-              ),
-                     ),
-                  ],
-                ),
-             
-              ],
-            ),
-            ),
-            ),
-             Card(
-            child: Container(
-              height: 140,
-              width: MediaQuery.of(context).size.width,
-              margin: EdgeInsets.all(20),
-            child: 
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.account_circle,color: Colors.redAccent,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Barisal Blood Donor Club",style: TextStyle(color: Colors.redAccent,fontSize: 20,fontWeight: FontWeight.w400),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.location_on,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("barisal",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.phone,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("017884532189",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10,),
-                     Container(
-                       margin: EdgeInsets.only(left: 0),
-                       child: RaisedButton(
-                                           elevation: 5,
-                                           color: Colors.white,
-                                             onPressed: () {
-                                               customLaunch('tel:01727567787');
-                                             },    
-              child: Icon(Icons.phone_forwarded,size: 22,color: Colors.redAccent,)
-              
-              ),
-                     ),
-                  ],
-                ),
-             
-              ],
-            ),
-            ),
-            ),
-             Card(
-            child: Container(
-              height: 140,
-              width: MediaQuery.of(context).size.width,
-              margin: EdgeInsets.all(20),
-            child: 
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.account_circle,color: Colors.redAccent,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Blood Donate Army Kushtia",style: TextStyle(color: Colors.redAccent,fontSize: 20,fontWeight: FontWeight.w400),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.location_on,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Kushtia",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.phone,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("017884532189",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10,),
-                     Container(
-                       margin: EdgeInsets.only(left: 0),
-                       child: RaisedButton(
-                                           elevation: 5,
-                                           color: Colors.white,
-                                             onPressed: () {
-                                               customLaunch('tel:01727567787');
-                                             },    
-              child: Icon(Icons.phone_forwarded,size: 22,color: Colors.redAccent,)
-              
-              ),
-                     ),
-                  ],
-                ),
-             
-              ],
-            ),
-            ),
-            ),
-             Card(
-            child: Container(
-              height: 140,
-              width: MediaQuery.of(context).size.width,
-              margin: EdgeInsets.all(20),
-            child: 
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.account_circle,color: Colors.redAccent,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Blood Bank of Nakla",style: TextStyle(color: Colors.redAccent,fontSize: 20,fontWeight: FontWeight.w400),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.location_on,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("Sherpur",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Row(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        
-                        Container(
-                          child: Icon(Icons.phone,color: Colors.black87,size: 20,),
-                        ),
-                        SizedBox(width: 10,),
-                         Container(
-                          child: Text("017884532189",style: TextStyle(color: Colors.black87,fontSize: 17,fontWeight: FontWeight.w300),)
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10,),
-                     Container(
-                       margin: EdgeInsets.only(left: 0),
-                       child: RaisedButton(
-                                           elevation: 5,
-                                           color: Colors.white,
-                                             onPressed: () {
-                                               customLaunch('tel:01727567787');
-                                             },    
-              child: Icon(Icons.phone_forwarded,size: 22,color: Colors.redAccent,)
-              
-              ),
-                     ),
-                  ],
-                ),
-             
-              ],
-            ),
-            ),
-            ),
-          ],
         ),
-      )),
-   
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.search, color: Colors.white),
+          )
+        ],
+      ),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: const EdgeInsets.all(16),
+          itemCount: _banks.length,
+          itemBuilder: (context, index) {
+            final bank = _banks[index];
+            return Card(
+              margin: const EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.account_circle,
+                            color: Colors.redAccent),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            bank.name,
+                            style: const TextStyle(
+                              color: Colors.redAccent,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        const Icon(Icons.location_on,
+                            color: Colors.black87, size: 20),
+                        const SizedBox(width: 10),
+                        Text(
+                          bank.district,
+                          style: const TextStyle(
+                            color: Colors.black87,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        const Icon(Icons.phone,
+                            color: Colors.black87, size: 20),
+                        const SizedBox(width: 10),
+                        Text(
+                          bank.phone,
+                          style: const TextStyle(
+                            color: Colors.black87,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        elevation: 5,
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.redAccent,
+                      ),
+                      onPressed: () => _launchPhone(bank.phone),
+                      child: const Icon(Icons.phone_forwarded,
+                          size: 22, color: Colors.redAccent),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

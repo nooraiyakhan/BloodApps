@@ -1,48 +1,65 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:bloodapp/newhomepage.dart';
 import 'package:flutter/material.dart';
+
 class Splashscreen extends StatefulWidget {
+  const Splashscreen({super.key});
+
   @override
-  _SplashscreenState createState() => _SplashscreenState();
+  State<Splashscreen> createState() => _SplashscreenState();
 }
 
 class _SplashscreenState extends State<Splashscreen> {
+  late final Timer _timer;
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
-    loadTimer();
+    _timer = Timer(const Duration(seconds: 3), _onDoneLoading);
   }
-  Future<Timer> loadTimer() async{
-    return new Timer (Duration(seconds: 3), onDoneLoading);
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
   }
-  onDoneLoading ()async{
-    Navigator.pop(context);
-    Navigator.push(context, MaterialPageRoute(builder: (context)=>Newhomepage()));
+
+  void _onDoneLoading() {
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const Newhomepage()),
+    );
   }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-    mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-        Row(
-          children: [
-            Container(
-              padding: EdgeInsets.only(left: 110),
-              child: Text(
-                "Save",style: TextStyle(color: Colors.redAccent,fontSize: 35,fontWeight: FontWeight.w300),
+      body: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: const [
+            Text(
+              'Save',
+              style: TextStyle(
+                color: Colors.redAccent,
+                fontSize: 35,
+                fontWeight: FontWeight.w300,
               ),
             ),
-               Container(   child: Text(
-                "Life",style: TextStyle(color: Colors.redAccent,fontSize: 35,fontWeight: FontWeight.w700),
+            Text(
+              'Life',
+              style: TextStyle(
+                color: Colors.redAccent,
+                fontSize: 35,
+                fontWeight: FontWeight.w700,
               ),
-            )
+            ),
           ],
-        )
-        ],
+        ),
       ),
     );
-  }}
+  }
+}
